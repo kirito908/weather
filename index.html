@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">Weather</h1>
+    </header>
+
+
+    <form class="search-form" role="search" novalidate>
+      <label class="search-label" for="city-input">Search for a city</label>
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="city-input"
+          name="city"
+          type="text"
+          placeholder="e.g. Kathmandu"
+          autocomplete="off"
+        >
+        <button class="search-button" type="submit">Search</button>
+      </div>
+      <p class="search-message" role="alert"></p>
+    </form>
+
+    <button class="unit-toggle" type="button" aria-pressed="false">Switch to °F</button>
+
+   
+    <section class="current-card" aria-labelledby="current-heading">
+      <h2 class="current-city" id="current-heading"></h2>
+      <p class="current-date"></p>
+
+      <div class="current-main">
+        <span class="current-icon" role="img" aria-label=""></span>
+        <p class="current-temp"></p>
+      </div>
+      <p class="current-conditions"></p>
+
+      <ul class="current-details">
+        <li class="detail">
+          <span class="detail-label">Wind</span>
+          <span class="detail-value current-wind"></span>
+        </li>
+        <li class="detail">
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value current-humidity"></span>
+        </li>
+        <li class="detail">
+          <span class="detail-label">Feels like</span>
+          <span class="detail-value current-feels"></span>
+        </li>
+      </ul>
+    </section>
+
+    
+    <section class="forecast" aria-labelledby="forecast-heading">
+      <h2 class="forecast-heading" id="forecast-heading">7-Day Forecast</h2>
+
+      <ul class="forecast-row">
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
