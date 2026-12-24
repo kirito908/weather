@@ -1,3 +1,4 @@
+
 :root {
   --color-bg: #15121f;
   --color-surface: #211d33;
@@ -21,6 +22,7 @@
   --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
 }
+
 
 *,
 *::before,
@@ -128,7 +130,8 @@ ul {
 }
 
 .search-button:focus-visible,
-.unit-toggle:focus-visible {
+.unit-toggle:focus-visible,
+.location-button:focus-visible {
   outline: 3px solid var(--color-accent-2);
   outline-offset: 3px;
 }
@@ -139,9 +142,21 @@ ul {
   color: var(--color-error);
 }
 
-.unit-toggle {
-  justify-self: end;
+.search-message[data-state="loading"] {
+  color: var(--color-accent-2);
+}
+
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: calc(var(--space-md) * -1);
+}
+
+.unit-toggle,
+.location-button {
   padding: 0.4rem 1rem;
   font-family: inherit;
   font-size: 0.9rem;
@@ -153,9 +168,15 @@ ul {
   cursor: pointer;
 }
 
-.unit-toggle:hover {
+.unit-toggle:hover,
+.location-button:hover:not(:disabled) {
   background: var(--color-accent-2);
   color: var(--color-on-accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 
@@ -242,6 +263,7 @@ ul {
   font-weight: 600;
 }
 
+
 .forecast {
   display: grid;
   gap: var(--space-md);
@@ -321,6 +343,10 @@ body[data-condition="rain"] {
   background: #0f2229;
 }
 
+body[data-condition="fog"] {
+  background: #20242b;
+}
+
 body[data-condition="storm"] {
   background: #1a1030;
 }
@@ -328,6 +354,7 @@ body[data-condition="storm"] {
 body[data-condition="snow"] {
   background: #1d2536;
 }
+
 
 @media (max-width: 700px) {
   .forecast-row {
@@ -355,4 +382,12 @@ body[data-condition="snow"] {
   .current-temp {
     font-size: 4.5rem;
   }
+}
+
+.current-card {
+  transition: opacity 0.2s;
+}
+
+.current-card[aria-busy="true"] {
+  opacity: 0.6;
 }

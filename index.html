@@ -12,7 +12,7 @@
       <h1 class="app-title">Weather</h1>
     </header>
 
-
+    <!-- Search -->
     <form class="search-form" role="search" novalidate>
       <label class="search-label" for="city-input">Search for a city</label>
       <div class="search-row">
@@ -29,9 +29,12 @@
       <p class="search-message" role="alert"></p>
     </form>
 
-    <button class="unit-toggle" type="button" aria-pressed="false">Switch to °F</button>
+    <div class="toolbar">
+      <button class="location-button" type="button">📍 Use my location</button>
+      <button class="unit-toggle" type="button" aria-pressed="false">Switch to °F</button>
+    </div>
 
-   
+    <!-- Current weather -->
     <section class="current-card" aria-labelledby="current-heading">
       <h2 class="current-city" id="current-heading"></h2>
       <p class="current-date"></p>
@@ -58,7 +61,7 @@
       </ul>
     </section>
 
-    
+    <!-- 7-day forecast -->
     <section class="forecast" aria-labelledby="forecast-heading">
       <h2 class="forecast-heading" id="forecast-heading">7-Day Forecast</h2>
 
